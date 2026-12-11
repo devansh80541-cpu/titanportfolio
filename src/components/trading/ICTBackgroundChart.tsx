@@ -153,9 +153,10 @@ export default function ICTBackgroundChart({
     });
 
     const resize = () => {
+      const parent = canvas.parentElement;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = parent ? parent.clientWidth : window.innerWidth;
+      height = parent ? parent.clientHeight : window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -164,10 +165,22 @@ export default function ICTBackgroundChart({
     };
 
     resize();
+    const ro =
+      typeof ResizeObserver !== "undefined" && canvas.parentElement
+        ? new ResizeObserver(resize)
+        : null;
+    if (ro && canvas.parentElement) ro.observe(canvas.parentElement);
     window.addEventListener("resize", resize);
 
     const onMouseMove = (e: MouseEvent) => {
-      pointerRef.current = { x: e.clientX, y: e.clientY, active: true };
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+        pointerRef.current = { x, y, active: true };
+      } else {
+        pointerRef.current.active = false;
+      }
     };
     const onMouseLeave = () => {
       pointerRef.current.active = false;
@@ -447,6 +460,7 @@ export default function ICTBackgroundChart({
     return () => {
       cancelAnimationFrame(rafId);
       themeObs.disconnect();
+      ro?.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseleave", onMouseLeave);
@@ -457,7 +471,7 @@ export default function ICTBackgroundChart({
     <canvas
       ref={canvasRef}
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-[1] opacity-95"
+      className="pointer-events-none absolute inset-0 z-[1] opacity-95"
     />
   );
 }

@@ -1,11 +1,8 @@
 "use client";
 
 import { useRef, useState, type ComponentType, type RefAttributes } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
 import KineticText from "@/components/typography/KineticText";
-import Magnetic from "@/components/cursor/Magnetic";
 import ICTBackgroundChart, {
   type ChartBias,
   type HighlightConcept,
@@ -152,8 +149,9 @@ function ICTConceptCard({
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay: 0.06 * index, ease: EASE_EXPO }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.55, delay: 0.05 * index, ease: EASE_EXPO }}
       onMouseEnter={() => {
         iconRef.current?.startAnimation();
         onHover(concept.id);
@@ -167,7 +165,7 @@ function ICTConceptCard({
       className={`theme-fade group relative overflow-hidden rounded-2xl border p-6 backdrop-blur-md transition-all duration-300 ${
         isHighlighted
           ? "border-accent bg-surface/90 shadow-[0_12px_36px_rgba(197,168,128,0.14)] -translate-y-1"
-          : "border-line bg-surface/70 hover:border-accent/60 hover:bg-surface/85"
+          : "border-line bg-surface/75 hover:border-accent/60 hover:bg-surface/90"
       }`}
     >
       <div className="mb-5 flex items-center justify-between">
@@ -179,9 +177,9 @@ function ICTConceptCard({
         </span>
       </div>
 
-      <h2 className="font-display text-lg font-extrabold uppercase tracking-tight text-fg xl:text-xl">
+      <h3 className="font-display text-lg font-extrabold uppercase tracking-tight text-fg xl:text-xl">
         {concept.title}
-      </h2>
+      </h3>
 
       <p className="mt-2 text-sm font-medium tracking-wide text-muted transition-colors duration-200 group-hover:text-fg">
         {concept.mantra}
@@ -196,30 +194,37 @@ export default function TradingDesk() {
   const heroIconRef = useRef<ActivityIconHandle>(null);
 
   return (
-    <div className="theme-fade relative min-h-screen w-full bg-bg text-fg">
-      {/* Live ICT candlestick chart layered behind the page */}
+    <section
+      id="trading"
+      data-dissolve
+      className="theme-fade relative w-full scroll-mt-24 overflow-hidden bg-bg text-fg"
+    >
+      {/* Live ICT candlestick chart layered behind this section */}
       <ICTBackgroundChart bias={bias} highlight={highlight} />
 
-      {/* Soft radial readability scrim so foreground typography stays crisp */}
+      {/* Soft readability gradient scoped strictly to this section */}
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-[2] bg-gradient-to-b from-bg/55 via-bg/25 to-bg/70"
+        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-bg/75 via-bg/30 to-bg/80"
       />
 
-      <main
-        id="main"
-        className="relative z-10 mx-auto w-full max-w-[1680px] px-6 pb-28 pt-28 md:px-10 md:pt-36 lg:px-16"
-      >
+      <div className="relative z-10 mx-auto w-full max-w-[1680px] px-6 py-24 md:px-10 md:py-32 lg:px-16">
         {/* Top bar */}
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-          <Link
-            href="/"
-            data-cursor="hover"
-            className="link-underline inline-flex items-center gap-2 text-sm text-muted transition-colors duration-200 hover:text-fg"
+          <div
+            onMouseEnter={() => heroIconRef.current?.startAnimation()}
+            onMouseLeave={() => heroIconRef.current?.stopAnimation()}
+            className="inline-flex items-center gap-2.5 rounded-full border border-accent/40 bg-surface/80 px-4 py-1.5 backdrop-blur-md"
           >
-            <ArrowLeft className="size-4" />
-            Back to Titan
-          </Link>
+            <ActivityIcon
+              ref={heroIconRef}
+              size={16}
+              className="text-accent"
+            />
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+              ICT · INTERMEDIATE
+            </span>
+          </div>
 
           <div
             className="inline-flex items-center gap-1 rounded-full border border-line bg-surface/85 p-1 backdrop-blur-md"
@@ -260,46 +265,32 @@ export default function TradingDesk() {
           </div>
         </div>
 
-        {/* Hero split: Catchy 3-word ICT definition + Sculta 3D Monolith */}
-        <section className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+        {/* Hero split: Catchy 3-word ICT definition + Vibrant 3D Candlestick Model */}
+        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <div>
-            <div
-              onMouseEnter={() => heroIconRef.current?.startAnimation()}
-              onMouseLeave={() => heroIconRef.current?.stopAnimation()}
-              className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-accent/40 bg-surface/80 px-4 py-1.5 backdrop-blur-md"
-            >
-              <ActivityIcon
-                ref={heroIconRef}
-                size={16}
-                className="text-accent"
-              />
-              <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-                ICT · INTERMEDIATE
-              </span>
-            </div>
-
-            <h1 className="font-display font-extrabold uppercase leading-[0.9] tracking-[-0.03em]">
+            <h2 className="font-display font-extrabold uppercase leading-[0.9] tracking-[-0.03em]">
               <KineticText
                 as="span"
+                mode="scroll"
                 text="LIQUIDITY"
                 className="block whitespace-nowrap text-[clamp(2.4rem,5.4vw,5.75rem)]"
-                delay={0.1}
                 magneticWarp={true}
               />
               <KineticText
                 as="span"
+                mode="scroll"
                 text="HUNTS TIME."
                 className="mt-2 block text-[clamp(1.75rem,3.6vw,3.75rem)] text-accent"
-                delay={0.25}
+                delay={0.12}
                 magneticWarp={true}
               />
-            </h1>
+            </h2>
 
             <p className="mt-6 font-display text-2xl font-bold uppercase tracking-tight text-fg/90 md:text-3xl">
               Price seeks imbalance.
             </p>
 
-            {/* 3-Step Execution Loop (each strictly 3 words) */}
+            {/* 3-Step Execution Loop */}
             <div className="mt-10 grid gap-3 sm:grid-cols-3">
               {EXECUTION_STEPS.map((item) => (
                 <div
@@ -317,33 +308,22 @@ export default function TradingDesk() {
             </div>
           </div>
 
-          {/* Sculta 3D ICT Monolith Canvas */}
-          <div className="relative flex flex-col">
-            <div className="relative h-[360px] w-full overflow-hidden rounded-3xl border border-line bg-surface/55 backdrop-blur-md sm:h-[420px] lg:h-[480px]">
-              <div className="pointer-events-none absolute left-5 top-5 z-10 flex items-center gap-2">
-                <span className="size-1.5 rounded-full bg-accent animate-pulse" />
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
-                  SCULTA 3D · FVG MONOLITH
-                </span>
-              </div>
-              <div className="pointer-events-none absolute bottom-4 right-5 z-10 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-                DRAG TO ORBIT · 立体
-              </div>
-              <ICTModelCanvas bias={bias} />
-            </div>
+          {/* Vibrant 3D ICT Monolith Canvas (clean frame, no overlay text) */}
+          <div className="relative h-[360px] w-full overflow-hidden rounded-3xl border border-line bg-surface/45 backdrop-blur-md sm:h-[420px] lg:h-[480px]">
+            <ICTModelCanvas bias={bias} />
           </div>
-        </section>
+        </div>
 
         {/* ICT Concepts Grid — powered by lucide-animated SVG icons */}
-        <section className="mt-20" aria-label="ICT Core Concepts">
+        <div className="mt-20">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">
                 CORE CONCEPTS · 概念
               </p>
-              <h2 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight md:text-4xl">
+              <h3 className="mt-2 font-display text-3xl font-extrabold uppercase tracking-tight md:text-4xl">
                 SMART MONEY EDGE
-              </h2>
+              </h3>
             </div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
               HOVER TO SYNC CHART
@@ -361,21 +341,8 @@ export default function TradingDesk() {
               />
             ))}
           </div>
-        </section>
-
-        <div className="mt-16 flex justify-center">
-          <Magnetic force={0.25}>
-            <Link
-              href="/"
-              data-cursor="hover"
-              className="theme-fade inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted backdrop-blur-md transition-colors hover:border-accent hover:text-fg"
-            >
-              <ArrowLeft className="size-3.5" />
-              Return to Portfolio
-            </Link>
-          </Magnetic>
         </div>
-      </main>
-    </div>
+      </div>
+    </section>
   );
 }

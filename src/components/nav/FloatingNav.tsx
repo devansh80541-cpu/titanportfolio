@@ -16,11 +16,11 @@ const LINKS = [
   { label: "Work", ja: "実績", target: "#works" },
   { label: "About", ja: "概要", target: "#about" },
   { label: "Experience", ja: "経歴", target: "#experience" },
-  { label: "Trading", ja: "相場", target: "/trading" },
+  { label: "Trading", ja: "相場", target: "#trading" },
   { label: "Contact", ja: "連絡", target: "#contact" },
 ];
 
-const SECTION_IDS = ["works", "about", "experience", "contact"];
+const SECTION_IDS = ["works", "about", "experience", "trading", "contact"];
 
 /**
  * Floating island bar — backdrop blur, magnetic links, theme-aware tokens.
