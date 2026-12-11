@@ -16,6 +16,7 @@ const LINKS = [
   { label: "Work", ja: "実績", target: "#works" },
   { label: "About", ja: "概要", target: "#about" },
   { label: "Experience", ja: "経歴", target: "#experience" },
+  { label: "Trading", ja: "相場", target: "/trading" },
   { label: "Contact", ja: "連絡", target: "#contact" },
 ];
 
@@ -118,6 +119,10 @@ export default function FloatingNav() {
   }, [pathname]);
 
   function handleNav(e: MouseEvent<HTMLAnchorElement>, target: string) {
+    if (target.startsWith("/")) {
+      setOpen(false);
+      return;
+    }
     if (pathname === "/") {
       e.preventDefault();
       setOpen(false);
@@ -178,13 +183,16 @@ export default function FloatingNav() {
 
           <ul className="ml-2 hidden items-center md:flex">
             {LINKS.map((link) => {
+              const isRoute = link.target.startsWith("/");
               const sectionId = link.target.replace("#", "");
-              const isActive = activeSection === sectionId;
+              const isActive = isRoute
+                ? pathname === link.target
+                : pathname === "/" && activeSection === sectionId;
               return (
                 <li key={link.label} className="relative">
                   <Magnetic force={0.4}>
                     <Link
-                      href={`/${link.target}`}
+                      href={isRoute ? link.target : `/${link.target}`}
                       onClick={(e) => handleNav(e, link.target)}
                       data-cursor="hover"
                       className="relative z-10 rounded-full px-4 py-2 text-sm transition duration-200 hover:text-fg active:opacity-70"
@@ -283,7 +291,7 @@ export default function FloatingNav() {
                   transition={{ delay: 0.08 + i * 0.06, duration: 0.4, ease: EASE_EXPO }}
                 >
                   <Link
-                    href={`/${link.target}`}
+                    href={link.target.startsWith("/") ? link.target : `/${link.target}`}
                     onClick={(e) => handleNav(e, link.target)}
                     className="flex items-center justify-between border-b border-line py-5 text-left font-display text-4xl font-bold uppercase tracking-tight"
                   >
