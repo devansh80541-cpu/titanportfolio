@@ -26,7 +26,7 @@ export type Project = {
 };
 
 /**
- * Featured Showcase Projects — Ordered from Best to Bad (1 to 6)
+ * Featured Showcase Projects — Ordered from Best to Bad (1 to 7)
  * Real live URLs, custom screenshots, and elaborated project case studies.
  */
 export const projects: Project[] = [
@@ -85,6 +85,33 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "lays-crunch",
+    title: "Lay's Crunch Lab",
+    client: "3D Flavor Experience",
+    year: 2025,
+    role: "Creative Technologist & 3D",
+    tech: ["Three.js", "WebGL", "Procedural Foil", "Scroll Choreography"],
+    summary:
+      "A scroll-driven 3D flavor showcase for Lay's Crunch Lab featuring an interactive WebGL bag carousel, crimped-foil pillow meshes across nine flavors, an inside-the-bag story, Build-a-Box bundle builder, and The Rack.",
+    featured: true,
+    order: 3,
+    category: "WebGL",
+    live: "https://lays-crunch.vercel.app/",
+    repo: "https://github.com/titan/lays-crunch",
+    color: "#B91C1C",
+    image: "/projects/lays-crunch.png",
+    body: {
+      brief:
+        "Build a tactile, browser-native 3D flavor showcase for Lay's featuring nine distinct chip flavors—from Classic and Sour Cream & Onion to Flamin' Hot and Bacon Grilled Cheese—that feels like a physical tasting room rather than a static product catalog.",
+      approach:
+        "Modeled pillow-shaped Three.js bag meshes complete with crimped top and bottom heat-seals, metallic foil roughness, and procedural plus photographic pack textures rendered on a single persistent WebGL canvas.",
+      solution:
+        "Once the 3D scene initializes, the engine captures transparent high-resolution PNG cut-outs directly from the live WebGL bags so The Wall, Build-a-Box 3-pack selector ($1.49 bundle savings), and interactive hanging Rack match hero lighting pixel-for-pixel.",
+      outcome:
+        "Delivered a seamless 60fps interactive experience uniting drag-to-browse 3D bag inspection, scroll-pinned storytelling on nitrogen air-cushioning, and tactile rack physics in one cohesive showcase.",
+    },
+  },
+  {
     slug: "titan-kai",
     title: "Titan Kai",
     client: "Titan Media & Streaming",
@@ -94,7 +121,7 @@ export const projects: Project[] = [
     summary:
       "A next-generation, ad-free anime streaming & catalog platform with high-bitrate video playback, instant fuzzy search, genre indexing, release calendars, and slick dark mode ergonomics.",
     featured: true,
-    order: 3,
+    order: 4,
     category: "Product",
     live: "https://xtitankai.vercel.app/",
     repo: "https://github.com/titan/titankai",
@@ -121,7 +148,7 @@ export const projects: Project[] = [
     summary:
       "A luxury real estate portal built for Shree SS Properties. Features twilight architecture showcases, multi-parameter property filtering, interactive listing cards, and instant WhatsApp booking integration.",
     featured: true,
-    order: 4,
+    order: 5,
     category: "Product",
     live: "https://titan-estates.netlify.app/",
     repo: "https://github.com/titan/titan-estates",
@@ -148,7 +175,7 @@ export const projects: Project[] = [
     summary:
       "An artisanal coffee roastery & brunch cafe digital experience. Features warm serif typography, interactive drink & food menus, bean origin stories, photo collages, and online table reservations.",
     featured: false,
-    order: 5,
+    order: 6,
     category: "Editorial",
     live: "https://titanbrew.netlify.app/",
     repo: "https://github.com/titan/titanbrew",
@@ -175,7 +202,7 @@ export const projects: Project[] = [
     summary:
       "A haute pâtisserie & bespoke cake studio web application for Atelier Vendôme. Features architectural wedding cake galleries, custom tier configurators, online pastry ordering, and tasting appointment booking.",
     featured: false,
-    order: 6,
+    order: 7,
     category: "Editorial",
     live: "https://cakes-and-bakes-ten.vercel.app/",
     repo: "https://github.com/titan/cakes-and-bakes",

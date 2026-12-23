@@ -65,7 +65,7 @@ export default function SelectedWorks() {
           data-reveal="late"
           className="max-w-sm text-sm leading-relaxed text-muted"
         >
-          A scrolling pile of six case studies in typography, motion and code.
+          A scrolling pile of seven case studies in typography, motion and code.
           Scroll to fan them out, hover to feel the tilt, click for the full
           story.
         </p>
